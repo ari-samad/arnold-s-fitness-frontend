@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARNOLD's FITNESS | Gym Membership Manager</title>
+
+<style>
+:root{
+--bg:#101411;
+--panel:#19211c;
+--panel2:#202b24;
+--text:#eef4ee;
+--muted:#9eaca1;
+--accent:#c6ef65;
+--line:#2e3b32;
+--red:#ff7777;
+--amber:#f4c66b
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at 80% 0%,#263a2b 0%,#101411 42%);
+color:var(--text);
+font:15px/1.5 Inter,system-ui,Arial,sans-serif
+}
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 5%;border-bottom:1px solid var(--line);
+background:#121914;position:sticky;top:0;z-index:5
+}
+.brand{font-weight:900;letter-spacing:.12em}
+.brand span{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1200px;margin:auto;padding:28px 5% 60px}
+.top{
+display:flex;justify-content:space-between;align-items:end;
+gap:15px;flex-wrap:wrap;margin-bottom:22px
+}
+h1{font-size:30px;margin:0 0 4px}
+.muted{color:var(--muted)}
+button{
+border:0;border-radius:9px;padding:11px 15px;
+background:var(--accent);color:#172015;
+font-weight:750;cursor:pointer
+}
+button.secondary{
+background:var(--panel2);color:var(--text);
+border:1px solid var(--line)
+}
+button.danger{background:#492626;color:#ffdada}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:14px;margin:20px 0
+}
+.stat,.panel{
+background:linear-gradient(145deg,#1c2820,#151d18);
+border:1px solid var(--line);border-radius:15px;
+padding:18px;box-shadow:0 12px 35px #0003
+}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:27px;margin-top:5px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.panel h2{font-size:17px;margin:0 0 15px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input{flex:1;min-width:180px}
+input,select{
+width:100%;padding:11px 12px;border-radius:9px;
+background:#111914;color:var(--text);
+border:1px solid var(--line);outline:none
+}
+input:focus,select:focus{border-color:var(--accent)}
+label{
+display:block;font-size:12px;color:var(--muted);
+margin:0 0 5px
+}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{
+text-align:left;padding:12px 9px;
+border-bottom:1px solid var(--line);font-size:13px
+}
+th{color:var(--muted);font-weight:600}
+.pill{
+display:inline-block;padding:4px 8px;border-radius:20px;
+font-size:11px;background:#29372d;color:var(--accent)
+}
+.pill.expired{background:#492626;color:#ffaaaa}
+.pill.soon{background:#443820;color:var(--amber)}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.notice{
+background:#242d25;border:1px solid #3b4a3d;
+border-radius:10px;padding:12px;color:#cbd8cc;
+font-size:12px;margin-top:14px
+}
+.reportline{
+display:flex;justify-content:space-between;
+padding:9px 0;border-bottom:1px solid var(--line)
+}
+.small{font-size:12px}
+.hidden{display:none!important}
+.consent{
+display:flex;gap:9px;align-items:flex-start;
+margin-top:12px;font-size:12px;color:var(--muted)
+}
+.consent input{width:auto;margin-top:3px}
+.toast{
+padding:10px 13px;border-radius:9px;margin-bottom:14px;
+background:#263b2b;color:#dff6d1;display:none
+}
+.toast.error{background:#492626;color:#ffdada}
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+h1{font-size:24px}
+.formgrid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.wrap{padding-top:20px}
+}
+@media print{
+header,.actions,.toolbar,form,.notice{display:none!important}
+body{background:white;color:black}
+.panel,.stat{background:white;color:black;box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="brand">ARNOLD's <span>FITNESS</span></div>
+<div class="sub">GYM MEMBERSHIP MANAGER</div>
+</div>
+<div class="sub" id="today"></div>
+</header>
+
+<main class="wrap">
+
+<div class="top">
+<div>
+<h1>Membership overview</h1>
+<div class="muted">Members, payments and automatic WhatsApp renewals.</div>
+</div>
+<button onclick="document.getElementById('name').focus()">＋ Add member</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<section class="stats">
+<div class="stat"><small>Total members</small><strong id="total">0</strong></div>
+<div class="stat"><small>Active members</small><strong id="active">0</strong></div>
+<div class="stat"><small>Expiring in 3 days</small><strong id="soon">0</strong></div>
+<div class="stat"><small>Payment pending</small><strong id="pending">0</strong></div>
+</section>
+
+<div class="grid">
+
+<section class="panel">
+
+<h2 id="formTitle">Add a member</h2>
+
+<form id="memberForm">
+
+<div class="formgrid">
+
+<div>
+<label>Member name *</label>
+<input id="name" required placeholder="e.g. Ali Khan">
+</div>
+
+<div>
+<label>WhatsApp number *</label>
+<input id="phone" required placeholder="923001234567">
+</div>
+
+<div>
+<label>Membership plan</label>
+<select id="plan">
+<option>Monthly</option>
+<option>3 Months</option>
+<option>6 Months</option>
+<option>Yearly</option>
+<option>Custom</option>
+</select>
+</div>
+
+<div>
+<label>Fee (PKR)</label>
+<input id="fee" type="number" min="0" placeholder="3000">
+</div>
+
+<div>
+<label>Start date *</label>
+<input id="start" type="date" required>
+</div>
+
+<div>
+<label>Expiry date *</label>
+<input id="expiry" type="date" required>
+</div>
+
+<div>
+<label>Amount paid (PKR)</label>
+<input id="paid" type="number" min="0" value="0">
+</div>
+
+<div>
+<label>Payment status</label>
+<select id="payment">
+<option value="Paid">Paid</option>
+<option value="Pending">Pending</option>
+<option value="Partial">Partial</option>
+</select>
+</div>
+
+</div>
+
+<label class="consent">
+<input id="consent" type="checkbox">
+<span>Member has agreed to receive gym membership reminders on WhatsApp. Record consent before enabling automatic messages.</span>
+</label>
+
+<div class="actions">
+<button type="submit" id="saveBtn">Save member</button>
+<button type="button" class="secondary hidden" id="cancelEdit" onclick="resetForm()">Cancel edit</button>
+</div>
+
+</form>
+
+<div class="notice">
+Automatic reminders are sent by the server at 9:00 AM Pakistan time, 3 days before expiry, 1 day before expiry and on expiry day. This requires Meta API setup and a running hosted server. Data is stored on the server.
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Daily report</h2>
+
+<div class="reportline"><span class="muted">Expired memberships</span><strong id="expiredCount">0</strong></div>
+<div class="reportline"><span class="muted">Expiring within 3 days</span><strong id="reportSoon">0</strong></div>
+<div class="reportline"><span class="muted">Pending / partial payments</span><strong id="reportPending">0</strong></div>
+<div class="reportline"><span class="muted">Expected fees</span><strong id="expected">PKR 0</strong></div>
+<div class="reportline"><span class="muted">Collected payments</span><strong id="collected">PKR 0</strong></div>
+
+<div class="actions">
+<button class="secondary" onclick="downloadCSV()">Export CSV</button>
+<button class="secondary" onclick="window.print()">Print report</button>
+</div>
+
+<p class="muted small">Reminder delivery history is recorded by the backend.</p>
+
+</section>
+</div>
+
+<section class="panel" style="margin-top:16px">
+
+<div class="top" style="margin-bottom:10px">
+<div>
+<h2 style="margin:0">Members register</h2>
+<div class="muted small">Search, edit, remove and view WhatsApp consent.</div>
+</div>
+</div>
+
+<div class="toolbar">
+<input id="search" placeholder="Search by name or phone..." oninput="render()">
+<select id="filter" onchange="render()" style="max-width:190px">
+<option value="all">All members</option>
+<option value="active">Active</option>
+<option value="soon">Expiring soon</option>
+<option value="expired">Expired</option>
+<option value="pending">Payment pending</option>
+</select>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Plan</th>
+<th>Expiry</th>
+<th>Fee / Paid</th>
+<th>Status</th>
+<th>WhatsApp</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+
+<div id="empty" class="empty">No members added yet. Add your first member above.</div>
+</div>
+
+</section>
+</main>
+
+<script>
+
+// RAILWAY ONLINE BACKEND CONNECTION
+const API_BASE = "https://arnold-fitness-backend-production.up.railway.app/api";
+
+const $ = id => document.getElementById(id);
+let members = [];
+let editing = null;
+
+const todayISO = () => {
+let d = new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+
+$('today').textContent = new Date().toLocaleDateString(undefined,{
+weekday:'short',day:'numeric',month:'short',year:'numeric'
+});
+
+$('start').value = todayISO();
+
+function toast(msg,error=false){
+$('toast').textContent = msg;
+$('toast').className = 'toast'+(error?' error':'');
+$('toast').style.display = 'block';
+setTimeout(()=>$('toast').style.display='none',5000);
+}
+
+// API FUNCTION
+async function api(path,opts={}){
+let r = await fetch(API_BASE + path,{
+headers:{'Content-Type':'application/json'},
+...opts
+});
+
+let d = await r.json();
+
+if(!r.ok) throw new Error(d.error || 'Server error');
+
+return d;
+}
+
+$('start').addEventListener('change',()=>setExpiry());
+$('plan').addEventListener('change',()=>setExpiry());
+
+function setExpiry(){
+let months = {
+'Monthly':1,
+'3 Months':3,
+'6 Months':6,
+'Yearly':12
+};
+
+if(months[$('plan').value] && $('start').value){
+let d = new Date($('start').value+'T12:00:00');
+d.setMonth(d.getMonth()+months[$('plan').value]);
+$('expiry').value = d.toISOString().slice(0,10);
+}
+}
+
+function daysTo(date){
+return Math.ceil(
+(new Date(date+'T23:59:59')-new Date(todayISO()+'T00:00:00'))/86400000
+);
+}
+
+function status(m){
+let d = daysTo(m.expiry);
+return d<0?'Expired':d<=3?'Expiring soon':'Active';
+}
+
+function resetForm(){
+editing = null;
+$('memberForm').reset();
+$('start').value = todayISO();
+$('paid').value = 0;
+$('formTitle').textContent = 'Add a member';
+$('saveBtn').textContent = 'Save member';
+$('cancelEdit').classList.add('hidden');
+}
+
+// SAVE / UPDATE MEMBER
+$('memberForm').addEventListener('submit',async e=>{
+e.preventDefault();
+
+let m = {
+name:$('name').value.trim(),
+phone:$('phone').value.trim(),
+plan:$('plan').value,
+fee:+$('fee').value||0,
+start:$('start').value,
+expiry:$('expiry').value,
+paid:+$('paid').value||0,
+payment:$('payment').value,
+whatsappOptIn:$('consent').checked
+};
+
+if(!m.name||!m.phone||!m.start||!m.expiry){
+return toast('Please complete all required fields.',true);
+}
+
+if(m.paid>=m.fee && m.fee>0) m.payment='Paid';
+else if(m.paid>0 && m.paid<m.fee) m.payment='Partial';
+else if(m.fee>0 && m.paid===0) m.payment='Pending';
+
+try{
+
+if(editing){
+await api('/members/'+editing,{
+method:'PUT',
+body:JSON.stringify(m)
+});
+}else{
+await api('/members',{
+method:'POST',
+body:JSON.stringify(m)
+});
+}
+
+resetForm();
+await load();
+toast('Member saved successfully.');
+
+}catch(err){
+toast('Save failed: '+err.message,true);
+}
+});
+
+// LOAD MEMBERS FROM RAILWAY
+async function load(){
+try{
+
+let d = await api('/members');
+
+if(!Array.isArray(d.members)){
+throw new Error('Backend response format is incorrect.');
+}
+
+members = d.members;
+render();
+
+}catch(e){
+members = [];
+render();
+toast('Cannot connect to Railway backend: '+e.message,true);
+}
+}
+
+// EDIT MEMBER
+function edit(id){
+let m = members.find(x=>String(x.id)===String(id));
+if(!m)return;
+
+editing = id;
+
+['name','phone','plan','fee','start','expiry','paid','payment'].forEach(k=>{
+$(k).value = m[k]??'';
+});
+
+$('consent').checked = !!m.whatsappOptIn;
+
+$('formTitle').textContent = 'Edit member';
+$('saveBtn').textContent = 'Update member';
+$('cancelEdit').classList.remove('hidden');
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// DELETE MEMBER
+async function removeMember(id){
+
+if(!confirm('Delete this member record?'))return;
+
+try{
+
+await api('/members/'+id,{method:'DELETE'});
+
+await load();
+
+toast('Member deleted.');
+
+}catch(e){
+toast(e.message,true);
+}
+}
+
+// DISPLAY MEMBERS
+function render(){
+
+let q = $('search').value.toLowerCase();
+let f = $('filter').value;
+
+let filtered = members.filter(m=>{
+
+let s = status(m);
+let match = (m.name+' '+m.phone).toLowerCase().includes(q);
+
+return match && (
+f==='all' ||
+(f==='active'&&s==='Active') ||
+(f==='soon'&&s==='Expiring soon') ||
+(f==='expired'&&s==='Expired') ||
+(f==='pending'&&m.payment!=='Paid')
+);
+
+});
+
+$('rows').innerHTML = filtered.map(m=>{
+
+let s = status(m);
+let cls = s==='Expired'?'expired':s==='Expiring soon'?'soon':'active';
+
+return `
+<tr>
+<td><strong>${esc(m.name)}</strong><div class="muted small">${esc(m.phone)}</div></td>
+<td>${esc(m.plan)}</td>
+<td>${esc(m.expiry)}</td>
+<td>PKR ${Number(m.fee||0).toLocaleString()}<div class="muted small">Paid: ${Number(m.paid||0).toLocaleString()}</div></td>
+<td><span class="pill ${cls}">${s}</span><div class="small muted">${esc(m.payment)}</div></td>
+<td>${m.whatsappOptIn?'Opted in':'Not opted in'}</td>
+<td>
+<button class="secondary" onclick="edit('${m.id}')">Edit</button>
+<button class="danger" onclick="removeMember('${m.id}')">×</button>
+</td>
+</tr>
+`;
+
+}).join('');
+
+$('empty').classList.toggle('hidden',filtered.length>0);
+
+let active = members.filter(m=>status(m)==='Active').length;
+let soon = members.filter(m=>status(m)==='Expiring soon').length;
+let expired = members.filter(m=>status(m)==='Expired').length;
+let pending = members.filter(m=>m.payment!=='Paid').length;
+
+$('total').textContent = members.length;
+$('active').textContent = active;
+$('soon').textContent = soon;
+$('pending').textContent = pending;
+
+$('expiredCount').textContent = expired;
+$('reportSoon').textContent = soon;
+$('reportPending').textContent = pending;
+
+$('expected').textContent = 'PKR '+members.reduce((a,m)=>a+(+m.fee||0),0).toLocaleString();
+$('collected').textContent = 'PKR '+members.reduce((a,m)=>a+(+m.paid||0),0).toLocaleString();
+
+}
+
+// HTML ESCAPE
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+// CSV EXPORT
+function downloadCSV(){
+
+let cols = [
+'name','phone','plan','fee','paid',
+'payment','start','expiry','whatsappOptIn'
+];
+
+let lines = [
+cols.join(','),
+...members.map(m=>cols.map(k=>'"'+String(m[k]??'').replace(/"/g,'""')+'"').join(','))
+];
+
+let a = document.createElement('a');
+
+a.href = URL.createObjectURL(
+new Blob([lines.join('\n')],{type:'text/csv'})
+);
+
+a.download = 'gym-members.csv';
+a.click();
+
+URL.revokeObjectURL(a.href);
+}
+
+// START APPLICATION
+load();
+
+</script>
+</body>
+</html>
