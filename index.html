@@ -15,113 +15,363 @@
 --accent:#c6ef65;
 --line:#2e3b32;
 --red:#ff7777;
---amber:#f4c66b
+--amber:#f4c66b;
 }
 *{box-sizing:border-box}
+
 body{
 margin:0;
 background:radial-gradient(ellipse at 80% 0%,#263a2b 0%,#101411 42%);
 color:var(--text);
-font:15px/1.5 Inter,system-ui,Arial,sans-serif
+font:15px/1.5 Inter,system-ui,Arial,sans-serif;
 }
+
+/* LOGIN SCREEN */
+#loginScreen{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:
+radial-gradient(ellipse at 15% 15%,#354c30 0%,transparent 40%),
+radial-gradient(ellipse at 85% 85%,#263a2b 0%,transparent 40%),
+#0b100d;
+}
+
+.login-card{
+width:100%;
+max-width:440px;
+padding:38px;
+border:1px solid #526347;
+border-radius:22px;
+background:linear-gradient(145deg,#202d23,#111914);
+box-shadow:0 25px 80px #000a, inset 0 1px 1px #ffffff12;
+text-align:center;
+}
+
+.login-logo{
+width:78px;
+height:78px;
+margin:0 auto 18px;
+border-radius:20px;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,#d9ff83,#83ae36);
+color:#14200e;
+font-size:30px;
+font-weight:1000;
+box-shadow:0 0 35px #c6ef6540;
+}
+
+.login-brand{
+font-size:25px;
+font-weight:950;
+letter-spacing:3px;
+}
+
+.login-brand span{color:var(--accent)}
+
+.login-sub{
+color:var(--muted);
+font-size:11px;
+letter-spacing:3px;
+margin-top:5px;
+}
+
+.login-welcome{
+font-size:23px;
+margin:27px 0 5px;
+}
+
+.login-description{
+color:var(--muted);
+font-size:13px;
+margin-bottom:25px;
+}
+
+.login-field{
+text-align:left;
+margin-bottom:16px;
+}
+
+.login-field label{
+display:block;
+color:#b9c8b8;
+font-size:12px;
+margin-bottom:7px;
+}
+
+.login-field input{
+width:100%;
+padding:14px;
+border-radius:11px;
+background:#0d1510;
+border:1px solid #354739;
+color:white;
+outline:none;
+font-size:14px;
+}
+
+.login-field input:focus{
+border-color:var(--accent);
+box-shadow:0 0 12px #c6ef6520;
+}
+
+.password-wrap{position:relative}
+
+.password-wrap input{padding-right:75px}
+
+.show-password{
+position:absolute;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+background:transparent;
+border:0;
+color:var(--accent);
+padding:5px;
+font-size:11px;
+cursor:pointer;
+}
+
+.login-button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:11px;
+background:linear-gradient(135deg,#d6ff82,#a9d64c);
+color:#172015;
+font-weight:900;
+font-size:15px;
+cursor:pointer;
+box-shadow:0 8px 25px #c6ef6530;
+transition:.2s;
+}
+
+.login-button:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 30px #c6ef6545;
+}
+
+.login-button:disabled{
+opacity:.6;
+cursor:not-allowed;
+transform:none;
+}
+
+.login-error{
+display:none;
+padding:10px;
+margin-bottom:15px;
+border-radius:9px;
+background:#492626;
+color:#ffdada;
+font-size:12px;
+}
+
+.login-footer{
+margin-top:24px;
+font-size:11px;
+color:#879587;
+}
+
+/* DASHBOARD */
+
 header{
-display:flex;justify-content:space-between;align-items:center;
-padding:20px 5%;border-bottom:1px solid var(--line);
-background:#121914;position:sticky;top:0;z-index:5
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 5%;
+border-bottom:1px solid var(--line);
+background:#121914;
+position:sticky;
+top:0;
+z-index:5;
 }
+
 .brand{font-weight:900;letter-spacing:.12em}
 .brand span{color:var(--accent)}
 .sub{color:var(--muted);font-size:12px}
-.wrap{max-width:1200px;margin:auto;padding:28px 5% 60px}
-.top{
-display:flex;justify-content:space-between;align-items:end;
-gap:15px;flex-wrap:wrap;margin-bottom:22px
+
+.wrap{
+max-width:1200px;
+margin:auto;
+padding:28px 5% 60px;
 }
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:22px;
+}
+
 h1{font-size:30px;margin:0 0 4px}
 .muted{color:var(--muted)}
+
 button{
-border:0;border-radius:9px;padding:11px 15px;
-background:var(--accent);color:#172015;
-font-weight:750;cursor:pointer
+border:0;
+border-radius:9px;
+padding:11px 15px;
+background:var(--accent);
+color:#172015;
+font-weight:750;
+cursor:pointer;
 }
+
 button.secondary{
-background:var(--panel2);color:var(--text);
-border:1px solid var(--line)
+background:var(--panel2);
+color:var(--text);
+border:1px solid var(--line);
 }
+
 button.danger{background:#492626;color:#ffdada}
+
 .stats{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:14px;margin:20px 0
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin:20px 0;
 }
+
 .stat,.panel{
 background:linear-gradient(145deg,#1c2820,#151d18);
-border:1px solid var(--line);border-radius:15px;
-padding:18px;box-shadow:0 12px 35px #0003
+border:1px solid var(--line);
+border-radius:15px;
+padding:18px;
+box-shadow:0 12px 35px #0003;
 }
+
 .stat small{color:var(--muted)}
 .stat strong{display:block;font-size:27px;margin-top:5px}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+
+.grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:16px;
+}
+
 .panel h2{font-size:17px;margin:0 0 15px}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
 .toolbar input{flex:1;min-width:180px}
+
 input,select{
-width:100%;padding:11px 12px;border-radius:9px;
-background:#111914;color:var(--text);
-border:1px solid var(--line);outline:none
+width:100%;
+padding:11px 12px;
+border-radius:9px;
+background:#111914;
+color:var(--text);
+border:1px solid var(--line);
+outline:none;
 }
+
 input:focus,select:focus{border-color:var(--accent)}
+
 label{
-display:block;font-size:12px;color:var(--muted);
-margin:0 0 5px
+display:block;
+font-size:12px;
+color:var(--muted);
+margin:0 0 5px;
 }
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.formgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
 .field.full{grid-column:1/-1}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
 .tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:720px}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:720px;
+}
+
 th,td{
-text-align:left;padding:12px 9px;
-border-bottom:1px solid var(--line);font-size:13px
+text-align:left;
+padding:12px 9px;
+border-bottom:1px solid var(--line);
+font-size:13px;
 }
+
 th{color:var(--muted);font-weight:600}
+
 .pill{
-display:inline-block;padding:4px 8px;border-radius:20px;
-font-size:11px;background:#29372d;color:var(--accent)
+display:inline-block;
+padding:4px 8px;
+border-radius:20px;
+font-size:11px;
+background:#29372d;
+color:var(--accent);
 }
+
 .pill.expired{background:#492626;color:#ffaaaa}
 .pill.soon{background:#443820;color:var(--amber)}
+
 .empty{text-align:center;color:var(--muted);padding:28px}
+
 .notice{
-background:#242d25;border:1px solid #3b4a3d;
-border-radius:10px;padding:12px;color:#cbd8cc;
-font-size:12px;margin-top:14px
+background:#242d25;
+border:1px solid #3b4a3d;
+border-radius:10px;
+padding:12px;
+color:#cbd8cc;
+font-size:12px;
+margin-top:14px;
 }
+
 .reportline{
-display:flex;justify-content:space-between;
-padding:9px 0;border-bottom:1px solid var(--line)
+display:flex;
+justify-content:space-between;
+padding:9px 0;
+border-bottom:1px solid var(--line);
 }
+
 .small{font-size:12px}
 .hidden{display:none!important}
+
 .consent{
-display:flex;gap:9px;align-items:flex-start;
-margin-top:12px;font-size:12px;color:var(--muted)
+display:flex;
+gap:9px;
+align-items:flex-start;
+margin-top:12px;
+font-size:12px;
+color:var(--muted);
 }
+
 .consent input{width:auto;margin-top:3px}
+
 .toast{
-padding:10px 13px;border-radius:9px;margin-bottom:14px;
-background:#263b2b;color:#dff6d1;display:none
+padding:10px 13px;
+border-radius:9px;
+margin-bottom:14px;
+background:#263b2b;
+color:#dff6d1;
+display:none;
 }
+
 .toast.error{background:#492626;color:#ffdada}
+
 @media(max-width:850px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:1fr}
 }
+
 @media(max-width:480px){
 h1{font-size:24px}
 .formgrid{grid-template-columns:1fr}
 .field.full{grid-column:auto}
 .wrap{padding-top:20px}
+.login-card{padding:26px 20px}
 }
+
 @media print{
 header,.actions,.toolbar,form,.notice{display:none!important}
 body{background:white;color:black}
@@ -132,12 +382,82 @@ body{background:white;color:black}
 
 <body>
 
+<!-- LOGIN PAGE -->
+
+<section id="loginScreen">
+<div class="login-card">
+
+<div class="login-logo">AF</div>
+
+<div class="login-brand">ARNOLD'S <span>FITNESS</span></div>
+<div class="login-sub">PREMIUM GYM MANAGEMENT</div>
+
+<h2 class="login-welcome">Welcome Back, Admin!</h2>
+
+<p class="login-description">
+Build Strength. Stay Consistent. Become Stronger.
+</p>
+
+<div id="loginError" class="login-error"></div>
+
+<form id="loginForm">
+
+<div class="login-field">
+<label>Admin Username</label>
+<input
+id="loginUsername"
+type="text"
+placeholder="Enter your username"
+autocomplete="username"
+required
+>
+</div>
+
+<div class="login-field">
+<label>Password</label>
+<div class="password-wrap">
+<input
+id="loginPassword"
+type="password"
+placeholder="Enter your password"
+autocomplete="current-password"
+required
+>
+<button
+type="button"
+class="show-password"
+id="togglePassword"
+>SHOW</button>
+</div>
+</div>
+
+<button type="submit" class="login-button" id="loginButton">
+LOGIN TO DASHBOARD →
+</button>
+
+</form>
+
+<div class="login-footer">
+SECURE ADMIN ACCESS · ARNOLD'S FITNESS
+</div>
+
+</div>
+</section>
+
+<!-- MAIN DASHBOARD -->
+
+<div id="dashboard" class="hidden">
+
 <header>
 <div>
 <div class="brand">ARNOLD's <span>FITNESS</span></div>
 <div class="sub">GYM MEMBERSHIP MANAGER</div>
 </div>
+
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <div class="sub" id="today"></div>
+<button class="secondary" id="logoutButton">Logout ↗</button>
+</div>
 </header>
 
 <main class="wrap">
@@ -147,7 +467,8 @@ body{background:white;color:black}
 <h1>Membership overview</h1>
 <div class="muted">Members, payments and automatic WhatsApp renewals.</div>
 </div>
-<button onclick="document.getElementById('name').focus()">＋ Add member</button>
+
+<button onclick="$('name').focus()">＋ Add member</button>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -162,7 +483,6 @@ body{background:white;color:black}
 <div class="grid">
 
 <section class="panel">
-
 <h2 id="formTitle">Add a member</h2>
 
 <form id="memberForm">
@@ -234,13 +554,12 @@ body{background:white;color:black}
 </form>
 
 <div class="notice">
-Automatic reminders are sent by the server at 9:00 AM Pakistan time, 3 days before expiry, 1 day before expiry and on expiry day. This requires Meta API setup and a running hosted server. Data is stored on the server.
+Automatic reminders require Meta API setup and a running hosted server. Data is stored on the backend.
 </div>
 
 </section>
 
 <section class="panel">
-
 <h2>Daily report</h2>
 
 <div class="reportline"><span class="muted">Expired memberships</span><strong id="expiredCount">0</strong></div>
@@ -255,8 +574,8 @@ Automatic reminders are sent by the server at 9:00 AM Pakistan time, 3 days befo
 </div>
 
 <p class="muted small">Reminder delivery history is recorded by the backend.</p>
-
 </section>
+
 </div>
 
 <section class="panel" style="margin-top:16px">
@@ -270,6 +589,7 @@ Automatic reminders are sent by the server at 9:00 AM Pakistan time, 3 days befo
 
 <div class="toolbar">
 <input id="search" placeholder="Search by name or phone..." oninput="render()">
+
 <select id="filter" onchange="render()" style="max-width:190px">
 <option value="all">All members</option>
 <option value="active">Active</option>
@@ -300,295 +620,460 @@ Automatic reminders are sent by the server at 9:00 AM Pakistan time, 3 days befo
 
 </section>
 </main>
+</div>
 
 <script>
 
-// RAILWAY ONLINE BACKEND CONNECTION
-const API_BASE = "https://arnold-fitness-backend-production.up.railway.app/api";
+// =====================================
+// BACKEND CONNECTION
+// =====================================
+
+const API_BASE =
+"https://arnold-fitness-backend-production.up.railway.app/api";
 
 const $ = id => document.getElementById(id);
+
 let members = [];
 let editing = null;
+let token = sessionStorage.getItem("arnold_admin_token") || "";
+
+// =====================================
+// API REQUEST WITH AUTHORIZATION
+// =====================================
+
+async function api(path, opts = {}) {
+
+const headers = {
+"Content-Type": "application/json",
+...(opts.headers || {})
+};
+
+if (token) {
+headers.Authorization = "Bearer " + token;
+}
+
+const response = await fetch(API_BASE + path, {
+...opts,
+headers
+});
+
+let data;
+
+try {
+data = await response.json();
+} catch {
+throw new Error("Invalid server response");
+}
+
+if (response.status === 401) {
+token = "";
+sessionStorage.removeItem("arnold_admin_token");
+showLogin();
+throw new Error("Session expired. Please login again.");
+}
+
+if (!response.ok) {
+throw new Error(data.error || "Server error");
+}
+
+return data;
+}
+
+// =====================================
+// LOGIN
+// =====================================
+
+function showLogin() {
+$("dashboard").classList.add("hidden");
+$("loginScreen").classList.remove("hidden");
+}
+
+function showDashboard() {
+$("loginScreen").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+}
+
+$("togglePassword").addEventListener("click", () => {
+
+const field = $("loginPassword");
+
+if (field.type === "password") {
+field.type = "text";
+$("togglePassword").textContent = "HIDE";
+} else {
+field.type = "password";
+$("togglePassword").textContent = "SHOW";
+}
+
+});
+
+$("loginForm").addEventListener("submit", async e => {
+
+e.preventDefault();
+
+const button = $("loginButton");
+const error = $("loginError");
+
+button.disabled = true;
+button.textContent = "VERIFYING...";
+error.style.display = "none";
+
+try {
+
+const response = await api("/login", {
+method: "POST",
+body: JSON.stringify({
+username: $("loginUsername").value.trim(),
+password: $("loginPassword").value
+})
+});
+
+if (!response.token) {
+throw new Error("Server did not provide a login token");
+}
+
+token = response.token;
+
+sessionStorage.setItem("arnold_admin_token", token);
+
+$("loginPassword").value = "";
+
+showDashboard();
+
+await load();
+
+} catch (err) {
+
+error.textContent = err.message;
+error.style.display = "block";
+
+} finally {
+
+button.disabled = false;
+button.textContent = "LOGIN TO DASHBOARD →";
+
+}
+
+});
+
+// =====================================
+// LOGOUT
+// =====================================
+
+$("logoutButton").addEventListener("click", async () => {
+
+try {
+await api("/logout", {method:"POST"});
+} catch (err) {
+console.error("Logout request failed:", err);
+}
+
+token = "";
+sessionStorage.removeItem("arnold_admin_token");
+
+members = [];
+render();
+showLogin();
+
+$("loginUsername").value = "";
+$("loginPassword").value = "";
+
+});
+
+// =====================================
+// DATE AND DASHBOARD
+// =====================================
 
 const todayISO = () => {
+
 let d = new Date();
-return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+return new Date(
+d.getTime() - d.getTimezoneOffset() * 60000
+).toISOString().slice(0,10);
+
 };
 
-$('today').textContent = new Date().toLocaleDateString(undefined,{
-weekday:'short',day:'numeric',month:'short',year:'numeric'
+$("today").textContent = new Date().toLocaleDateString(undefined,{
+weekday:"short",
+day:"numeric",
+month:"short",
+year:"numeric"
 });
 
-$('start').value = todayISO();
+$("start").value = todayISO();
 
-function toast(msg,error=false){
-$('toast').textContent = msg;
-$('toast').className = 'toast'+(error?' error':'');
-$('toast').style.display = 'block';
-setTimeout(()=>$('toast').style.display='none',5000);
+function toast(msg, error = false) {
+
+$("toast").textContent = msg;
+$("toast").className = "toast" + (error ? " error" : "");
+$("toast").style.display = "block";
+
+setTimeout(() => {
+$("toast").style.display = "none";
+},5000);
+
 }
 
-// API FUNCTION
-async function api(path,opts={}){
-let r = await fetch(API_BASE + path,{
-headers:{'Content-Type':'application/json'},
-...opts
-});
+// =====================================
+// EXPIRY DATE
+// =====================================
 
-let d = await r.json();
+$("start").addEventListener("change", setExpiry);
+$("plan").addEventListener("change", setExpiry);
 
-if(!r.ok) throw new Error(d.error || 'Server error');
+function setExpiry() {
 
-return d;
-}
-
-$('start').addEventListener('change',()=>setExpiry());
-$('plan').addEventListener('change',()=>setExpiry());
-
-function setExpiry(){
 let months = {
-'Monthly':1,
-'3 Months':3,
-'6 Months':6,
-'Yearly':12
+"Monthly":1,
+"3 Months":3,
+"6 Months":6,
+"Yearly":12
 };
 
-if(months[$('plan').value] && $('start').value){
-let d = new Date($('start').value+'T12:00:00');
-d.setMonth(d.getMonth()+months[$('plan').value]);
-$('expiry').value = d.toISOString().slice(0,10);
-}
+if (months[$("plan").value] && $("start").value) {
+
+let d = new Date($("start").value + "T12:00:00");
+
+d.setMonth(d.getMonth() + months[$("plan").value]);
+
+$("expiry").value = d.toISOString().slice(0,10);
+
 }
 
-function daysTo(date){
+}
+
+function daysTo(date) {
+
 return Math.ceil(
-(new Date(date+'T23:59:59')-new Date(todayISO()+'T00:00:00'))/86400000
+(new Date(date + "T23:59:59") -
+new Date(todayISO() + "T00:00:00")) / 86400000
 );
+
 }
 
-function status(m){
+function status(m) {
+
 let d = daysTo(m.expiry);
-return d<0?'Expired':d<=3?'Expiring soon':'Active';
+
+return d < 0 ? "Expired" :
+d <= 3 ? "Expiring soon" : "Active";
+
 }
 
-function resetForm(){
+// =====================================
+// RESET FORM
+// =====================================
+
+function resetForm() {
+
 editing = null;
-$('memberForm').reset();
-$('start').value = todayISO();
-$('paid').value = 0;
-$('formTitle').textContent = 'Add a member';
-$('saveBtn').textContent = 'Save member';
-$('cancelEdit').classList.add('hidden');
+
+$("memberForm").reset();
+$("start").value = todayISO();
+$("paid").value = 0;
+
+$("formTitle").textContent = "Add a member";
+$("saveBtn").textContent = "Save member";
+
+$("cancelEdit").classList.add("hidden");
+
 }
 
+// =====================================
 // SAVE / UPDATE MEMBER
-$('memberForm').addEventListener('submit',async e=>{
+// =====================================
+
+$("memberForm").addEventListener("submit", async e => {
+
 e.preventDefault();
 
 let m = {
-name:$('name').value.trim(),
-phone:$('phone').value.trim(),
-plan:$('plan').value,
-fee:+$('fee').value||0,
-start:$('start').value,
-expiry:$('expiry').value,
-paid:+$('paid').value||0,
-payment:$('payment').value,
-whatsappOptIn:$('consent').checked
+
+name:$("name").value.trim(),
+phone:$("phone").value.trim(),
+plan:$("plan").value,
+fee:+$("fee").value || 0,
+start:$("start").value,
+expiry:$("expiry").value,
+paid:+$("paid").value || 0,
+payment:$("payment").value,
+whatsappOptIn:$("consent").checked
+
 };
 
-if(!m.name||!m.phone||!m.start||!m.expiry){
-return toast('Please complete all required fields.',true);
+if (!m.name || !m.phone || !m.start || !m.expiry) {
+return toast("Please complete all required fields.",true);
 }
 
-if(m.paid>=m.fee && m.fee>0) m.payment='Paid';
-else if(m.paid>0 && m.paid<m.fee) m.payment='Partial';
-else if(m.fee>0 && m.paid===0) m.payment='Pending';
+if (m.paid >= m.fee && m.fee > 0) {
+m.payment = "Paid";
+} else if (m.paid > 0 && m.paid < m.fee) {
+m.payment = "Partial";
+} else if (m.fee > 0 && m.paid === 0) {
+m.payment = "Pending";
+}
 
-try{
+try {
 
-if(editing){
-await api('/members/'+editing,{
-method:'PUT',
+if (editing) {
+
+await api("/members/" + editing,{
+method:"PUT",
 body:JSON.stringify(m)
 });
-}else{
-await api('/members',{
-method:'POST',
+
+} else {
+
+await api("/members",{
+method:"POST",
 body:JSON.stringify(m)
 });
+
 }
 
 resetForm();
 await load();
-toast('Member saved successfully.');
 
-}catch(err){
-toast('Save failed: '+err.message,true);
+toast("Member saved successfully.");
+
+} catch (err) {
+
+toast("Save failed: " + err.message,true);
+
 }
+
 });
 
-// LOAD MEMBERS FROM RAILWAY
-async function load(){
-try{
+// =====================================
+// LOAD MEMBERS
+// =====================================
 
-let d = await api('/members');
+async function load() {
 
-if(!Array.isArray(d.members)){
-throw new Error('Backend response format is incorrect.');
+try {
+
+let d = await api("/members");
+
+if (!Array.isArray(d.members)) {
+throw new Error("Incorrect backend response");
 }
 
 members = d.members;
+
 render();
 
-}catch(e){
-members = [];
-render();
-toast('Cannot connect to Railway backend: '+e.message,true);
-}
+} catch (e) {
+
+if (token) {
+toast("Cannot load members: " + e.message,true);
 }
 
+}
+
+}
+
+// =====================================
 // EDIT MEMBER
-function edit(id){
-let m = members.find(x=>String(x.id)===String(id));
-if(!m)return;
+// =====================================
+
+function edit(id) {
+
+let m = members.find(x => String(x.id) === String(id));
+
+if (!m) return;
 
 editing = id;
 
-['name','phone','plan','fee','start','expiry','paid','payment'].forEach(k=>{
-$(k).value = m[k]??'';
+["name","phone","plan","fee","start","expiry","paid","payment"].forEach(k => {
+$(k).value = m[k] ?? "";
 });
 
-$('consent').checked = !!m.whatsappOptIn;
+$("consent").checked = !!m.whatsappOptIn;
 
-$('formTitle').textContent = 'Edit member';
-$('saveBtn').textContent = 'Update member';
-$('cancelEdit').classList.remove('hidden');
+$("formTitle").textContent = "Edit member";
+$("saveBtn").textContent = "Update member";
 
-window.scrollTo({top:0,behavior:'smooth'});
+$("cancelEdit").classList.remove("hidden");
+
+window.scrollTo({top:0,behavior:"smooth"});
+
 }
 
+// =====================================
 // DELETE MEMBER
-async function removeMember(id){
+// =====================================
 
-if(!confirm('Delete this member record?'))return;
+async function removeMember(id) {
 
-try{
+if (!confirm("Delete this member record?")) return;
 
-await api('/members/'+id,{method:'DELETE'});
+try {
+
+await api("/members/" + id,{
+method:"DELETE"
+});
 
 await load();
 
-toast('Member deleted.');
+toast("Member deleted.");
 
-}catch(e){
+} catch (e) {
+
 toast(e.message,true);
-}
+
 }
 
+}
+
+// =====================================
 // DISPLAY MEMBERS
-function render(){
+// =====================================
 
-let q = $('search').value.toLowerCase();
-let f = $('filter').value;
+function render() {
 
-let filtered = members.filter(m=>{
+let q = $("search").value.toLowerCase();
+let f = $("filter").value;
+
+let filtered = members.filter(m => {
 
 let s = status(m);
-let match = (m.name+' '+m.phone).toLowerCase().includes(q);
+
+let match = (m.name + " " + m.phone).toLowerCase().includes(q);
 
 return match && (
-f==='all' ||
-(f==='active'&&s==='Active') ||
-(f==='soon'&&s==='Expiring soon') ||
-(f==='expired'&&s==='Expired') ||
-(f==='pending'&&m.payment!=='Paid')
+f === "all" ||
+(f === "active" && s === "Active") ||
+(f === "soon" && s === "Expiring soon") ||
+(f === "expired" && s === "Expired") ||
+(f === "pending" && m.payment !== "Paid")
 );
 
 });
 
-$('rows').innerHTML = filtered.map(m=>{
+$("rows").innerHTML = filtered.map(m => {
 
 let s = status(m);
-let cls = s==='Expired'?'expired':s==='Expiring soon'?'soon':'active';
+
+let cls = s === "Expired" ? "expired" :
+s === "Expiring soon" ? "soon" : "active";
 
 return `
 <tr>
-<td><strong>${esc(m.name)}</strong><div class="muted small">${esc(m.phone)}</div></td>
+<td>
+<strong>${esc(m.name)}</strong>
+<div class="muted small">${esc(m.phone)}</div>
+</td>
 <td>${esc(m.plan)}</td>
 <td>${esc(m.expiry)}</td>
-<td>PKR ${Number(m.fee||0).toLocaleString()}<div class="muted small">Paid: ${Number(m.paid||0).toLocaleString()}</div></td>
-<td><span class="pill ${cls}">${s}</span><div class="small muted">${esc(m.payment)}</div></td>
-<td>${m.whatsappOptIn?'Opted in':'Not opted in'}</td>
 <td>
-<button class="secondary" onclick="edit('${m.id}')">Edit</button>
-<button class="danger" onclick="removeMember('${m.id}')">×</button>
+PKR ${Number(m.fee||0).toLocaleString()}
+<div class="muted small">Paid: ${Number(m.paid||0).toLocaleString()}</div>
 </td>
-</tr>
-`;
-
-}).join('');
-
-$('empty').classList.toggle('hidden',filtered.length>0);
-
-let active = members.filter(m=>status(m)==='Active').length;
-let soon = members.filter(m=>status(m)==='Expiring soon').length;
-let expired = members.filter(m=>status(m)==='Expired').length;
-let pending = members.filter(m=>m.payment!=='Paid').length;
-
-$('total').textContent = members.length;
-$('active').textContent = active;
-$('soon').textContent = soon;
-$('pending').textContent = pending;
-
-$('expiredCount').textContent = expired;
-$('reportSoon').textContent = soon;
-$('reportPending').textContent = pending;
-
-$('expected').textContent = 'PKR '+members.reduce((a,m)=>a+(+m.fee||0),0).toLocaleString();
-$('collected').textContent = 'PKR '+members.reduce((a,m)=>a+(+m.paid||0),0).toLocaleString();
-
-}
-
-// HTML ESCAPE
-function esc(s){
-return String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-}
-
-// CSV EXPORT
-function downloadCSV(){
-
-let cols = [
-'name','phone','plan','fee','paid',
-'payment','start','expiry','whatsappOptIn'
-];
-
-let lines = [
-cols.join(','),
-...members.map(m=>cols.map(k=>'"'+String(m[k]??'').replace(/"/g,'""')+'"').join(','))
-];
-
-let a = document.createElement('a');
-
-a.href = URL.createObjectURL(
-new Blob([lines.join('\n')],{type:'text/csv'})
-);
-
-a.download = 'gym-members.csv';
-a.click();
-
-URL.revokeObjectURL(a.href);
-}
-
-// START APPLICATION
-load();
-
-</script>
-</body>
-</html>
+<td>
+<span class="pill ${cls}">${s}</span>
+<div class="small muted">${esc(m.payment)}</div>
+</td>
+<td>${m.whatsappOptIn ? "Opted in" : "Not opted in"}</td>
+<td>
+<button class="secon
