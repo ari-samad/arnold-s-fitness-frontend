@@ -26,6 +26,8 @@ color:var(--text);
 font:15px/1.5 Inter,system-ui,Arial,sans-serif;
 }
 
+.hidden{display:none!important}
+
 /* LOGIN SCREEN */
 #loginScreen{
 min-height:100vh;
@@ -46,7 +48,7 @@ padding:38px;
 border:1px solid #526347;
 border-radius:22px;
 background:linear-gradient(145deg,#202d23,#111914);
-box-shadow:0 25px 80px #000a, inset 0 1px 1px #ffffff12;
+box-shadow:0 25px 80px #000a,inset 0 1px 1px #ffffff12;
 text-align:center;
 }
 
@@ -61,46 +63,16 @@ background:linear-gradient(145deg,#d9ff83,#83ae36);
 color:#14200e;
 font-size:30px;
 font-weight:1000;
-box-shadow:0 0 35px #c6ef6540;
 }
 
-.login-brand{
-font-size:25px;
-font-weight:950;
-letter-spacing:3px;
-}
-
+.login-brand{font-size:25px;font-weight:950;letter-spacing:3px}
 .login-brand span{color:var(--accent)}
+.login-sub{color:var(--muted);font-size:11px;letter-spacing:3px;margin-top:5px}
+.login-welcome{font-size:23px;margin:27px 0 5px}
+.login-description{color:var(--muted);font-size:13px;margin-bottom:25px}
 
-.login-sub{
-color:var(--muted);
-font-size:11px;
-letter-spacing:3px;
-margin-top:5px;
-}
-
-.login-welcome{
-font-size:23px;
-margin:27px 0 5px;
-}
-
-.login-description{
-color:var(--muted);
-font-size:13px;
-margin-bottom:25px;
-}
-
-.login-field{
-text-align:left;
-margin-bottom:16px;
-}
-
-.login-field label{
-display:block;
-color:#b9c8b8;
-font-size:12px;
-margin-bottom:7px;
-}
+.login-field{text-align:left;margin-bottom:16px}
+.login-field label{display:block;color:#b9c8b8;font-size:12px;margin-bottom:7px}
 
 .login-field input{
 width:100%;
@@ -119,7 +91,6 @@ box-shadow:0 0 12px #c6ef6520;
 }
 
 .password-wrap{position:relative}
-
 .password-wrap input{padding-right:75px}
 
 .show-password{
@@ -146,38 +117,24 @@ font-weight:900;
 font-size:15px;
 cursor:pointer;
 box-shadow:0 8px 25px #c6ef6530;
-transition:.2s;
 }
 
-.login-button:hover{
-transform:translateY(-2px);
-box-shadow:0 12px 30px #c6ef6545;
-}
-
-.login-button:disabled{
-opacity:.6;
-cursor:not-allowed;
-transform:none;
-}
+.login-button:disabled{opacity:.6;cursor:not-allowed}
 
 .login-error{
 display:none;
-padding:10px;
-margin-bottom:15px;
+padding:11px;
+margin:0 0 15px;
 border-radius:9px;
 background:#492626;
 color:#ffdada;
-font-size:12px;
+font-size:13px;
+text-align:left;
 }
 
-.login-footer{
-margin-top:24px;
-font-size:11px;
-color:#879587;
-}
+.login-footer{margin-top:24px;font-size:11px;color:#879587}
 
 /* DASHBOARD */
-
 header{
 display:flex;
 justify-content:space-between;
@@ -194,11 +151,7 @@ z-index:5;
 .brand span{color:var(--accent)}
 .sub{color:var(--muted);font-size:12px}
 
-.wrap{
-max-width:1200px;
-margin:auto;
-padding:28px 5% 60px;
-}
+.wrap{max-width:1200px;margin:auto;padding:28px 5% 60px}
 
 .top{
 display:flex;
@@ -285,14 +238,9 @@ gap:12px;
 
 .field.full{grid-column:1/-1}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-
 .tablewrap{overflow:auto}
 
-table{
-width:100%;
-border-collapse:collapse;
-min-width:720px;
-}
+table{width:100%;border-collapse:collapse;min-width:720px}
 
 th,td{
 text-align:left;
@@ -335,7 +283,6 @@ border-bottom:1px solid var(--line);
 }
 
 .small{font-size:12px}
-.hidden{display:none!important}
 
 .consent{
 display:flex;
@@ -383,69 +330,46 @@ body{background:white;color:black}
 <body>
 
 <!-- LOGIN PAGE -->
-
 <section id="loginScreen">
 <div class="login-card">
 
 <div class="login-logo">AF</div>
-
 <div class="login-brand">ARNOLD'S <span>FITNESS</span></div>
 <div class="login-sub">PREMIUM GYM MANAGEMENT</div>
 
 <h2 class="login-welcome">Welcome Back, Admin!</h2>
+<p class="login-description">Build Strength. Stay Consistent. Become Stronger.</p>
 
-<p class="login-description">
-Build Strength. Stay Consistent. Become Stronger.
-</p>
-
-<div id="loginError" class="login-error"></div>
+<div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
 
 <form id="loginForm">
-
 <div class="login-field">
-<label>Admin Username</label>
-<input
-id="loginUsername"
-type="text"
+<label for="loginUsername">Admin Username</label>
+<input id="loginUsername" type="text"
 placeholder="Enter your username"
-autocomplete="username"
-required
->
+autocomplete="username" required>
 </div>
 
 <div class="login-field">
-<label>Password</label>
+<label for="loginPassword">Password</label>
 <div class="password-wrap">
-<input
-id="loginPassword"
-type="password"
+<input id="loginPassword" type="password"
 placeholder="Enter your password"
-autocomplete="current-password"
-required
->
-<button
-type="button"
-class="show-password"
-id="togglePassword"
->SHOW</button>
+autocomplete="current-password" required>
+<button type="button" class="show-password" id="togglePassword">SHOW</button>
 </div>
 </div>
 
 <button type="submit" class="login-button" id="loginButton">
 LOGIN TO DASHBOARD →
 </button>
-
 </form>
 
-<div class="login-footer">
-SECURE ADMIN ACCESS · ARNOLD'S FITNESS
-</div>
-
+<div class="login-footer">SECURE ADMIN ACCESS · ARNOLD'S FITNESS</div>
 </div>
 </section>
 
-<!-- MAIN DASHBOARD -->
-
+<!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
 
 <header>
@@ -467,11 +391,10 @@ SECURE ADMIN ACCESS · ARNOLD'S FITNESS
 <h1>Membership overview</h1>
 <div class="muted">Members, payments and automatic WhatsApp renewals.</div>
 </div>
-
-<button onclick="$('name').focus()">＋ Add member</button>
+<button type="button" id="addMemberButton">＋ Add member</button>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 
 <section class="stats">
 <div class="stat"><small>Total members</small><strong id="total">0</strong></div>
@@ -486,21 +409,20 @@ SECURE ADMIN ACCESS · ARNOLD'S FITNESS
 <h2 id="formTitle">Add a member</h2>
 
 <form id="memberForm">
-
 <div class="formgrid">
 
 <div>
-<label>Member name *</label>
+<label for="name">Member name *</label>
 <input id="name" required placeholder="e.g. Ali Khan">
 </div>
 
 <div>
-<label>WhatsApp number *</label>
+<label for="phone">WhatsApp number *</label>
 <input id="phone" required placeholder="923001234567">
 </div>
 
 <div>
-<label>Membership plan</label>
+<label for="plan">Membership plan</label>
 <select id="plan">
 <option>Monthly</option>
 <option>3 Months</option>
@@ -511,34 +433,33 @@ SECURE ADMIN ACCESS · ARNOLD'S FITNESS
 </div>
 
 <div>
-<label>Fee (PKR)</label>
+<label for="fee">Fee (PKR)</label>
 <input id="fee" type="number" min="0" placeholder="3000">
 </div>
 
 <div>
-<label>Start date *</label>
+<label for="start">Start date *</label>
 <input id="start" type="date" required>
 </div>
 
 <div>
-<label>Expiry date *</label>
+<label for="expiry">Expiry date *</label>
 <input id="expiry" type="date" required>
 </div>
 
 <div>
-<label>Amount paid (PKR)</label>
+<label for="paid">Amount paid (PKR)</label>
 <input id="paid" type="number" min="0" value="0">
 </div>
 
 <div>
-<label>Payment status</label>
+<label for="payment">Payment status</label>
 <select id="payment">
 <option value="Paid">Paid</option>
 <option value="Pending">Pending</option>
 <option value="Partial">Partial</option>
 </select>
 </div>
-
 </div>
 
 <label class="consent">
@@ -548,20 +469,17 @@ SECURE ADMIN ACCESS · ARNOLD'S FITNESS
 
 <div class="actions">
 <button type="submit" id="saveBtn">Save member</button>
-<button type="button" class="secondary hidden" id="cancelEdit" onclick="resetForm()">Cancel edit</button>
+<button type="button" class="secondary hidden" id="cancelEdit">Cancel edit</button>
 </div>
-
 </form>
 
 <div class="notice">
 Automatic reminders require Meta API setup and a running hosted server. Data is stored on the backend.
 </div>
-
 </section>
 
 <section class="panel">
 <h2>Daily report</h2>
-
 <div class="reportline"><span class="muted">Expired memberships</span><strong id="expiredCount">0</strong></div>
 <div class="reportline"><span class="muted">Expiring within 3 days</span><strong id="reportSoon">0</strong></div>
 <div class="reportline"><span class="muted">Pending / partial payments</span><strong id="reportPending">0</strong></div>
@@ -569,17 +487,15 @@ Automatic reminders require Meta API setup and a running hosted server. Data is 
 <div class="reportline"><span class="muted">Collected payments</span><strong id="collected">PKR 0</strong></div>
 
 <div class="actions">
-<button class="secondary" onclick="downloadCSV()">Export CSV</button>
-<button class="secondary" onclick="window.print()">Print report</button>
+<button type="button" class="secondary" id="csvButton">Export CSV</button>
+<button type="button" class="secondary" id="printButton">Print report</button>
 </div>
 
 <p class="muted small">Reminder delivery history is recorded by the backend.</p>
 </section>
-
 </div>
 
 <section class="panel" style="margin-top:16px">
-
 <div class="top" style="margin-bottom:10px">
 <div>
 <h2 style="margin:0">Members register</h2>
@@ -588,9 +504,8 @@ Automatic reminders require Meta API setup and a running hosted server. Data is 
 </div>
 
 <div class="toolbar">
-<input id="search" placeholder="Search by name or phone..." oninput="render()">
-
-<select id="filter" onchange="render()" style="max-width:190px">
+<input id="search" placeholder="Search by name or phone...">
+<select id="filter" style="max-width:190px">
 <option value="all">All members</option>
 <option value="active">Active</option>
 <option value="soon">Expiring soon</option>
@@ -603,33 +518,27 @@ Automatic reminders require Meta API setup and a running hosted server. Data is 
 <table>
 <thead>
 <tr>
-<th>Member</th>
-<th>Plan</th>
-<th>Expiry</th>
-<th>Fee / Paid</th>
-<th>Status</th>
-<th>WhatsApp</th>
-<th>Actions</th>
+<th>Member</th><th>Plan</th><th>Expiry</th>
+<th>Fee / Paid</th><th>Status</th><th>WhatsApp</th><th>Actions</th>
 </tr>
 </thead>
 <tbody id="rows"></tbody>
 </table>
-
 <div id="empty" class="empty">No members added yet. Add your first member above.</div>
 </div>
-
 </section>
+
 </main>
 </div>
 
 <script>
+"use strict";
 
 // =====================================
 // BACKEND CONNECTION
 // =====================================
 
-const API_BASE =
-"https://arnold-fitness-backend-production.up.railway.app/api";
+const API_BASE = "https://arnold-fitness-backend-production.up.railway.app/api";
 
 const $ = id => document.getElementById(id);
 
@@ -637,117 +546,159 @@ let members = [];
 let editing = null;
 let token = sessionStorage.getItem("arnold_admin_token") || "";
 
+function showLogin(){
+$("dashboard").classList.add("hidden");
+$("loginScreen").classList.remove("hidden");
+}
+
+function showDashboard(){
+$("loginScreen").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+}
+
+function showLoginError(message){
+const error = $("loginError");
+error.textContent = message;
+error.style.display = "block";
+}
+
+function clearLoginError(){
+const error = $("loginError");
+error.textContent = "";
+error.style.display = "none";
+}
+
 // =====================================
-// API REQUEST WITH AUTHORIZATION
+// API REQUEST
 // =====================================
 
-async function api(path, opts = {}) {
+async function api(path, opts = {}){
 
 const headers = {
-"Content-Type": "application/json",
+"Content-Type":"application/json",
 ...(opts.headers || {})
 };
 
-if (token) {
+// Login request does not need an existing token.
+if(token && path !== "/login"){
 headers.Authorization = "Bearer " + token;
 }
 
-const response = await fetch(API_BASE + path, {
+let response;
+
+try{
+response = await fetch(API_BASE + path,{
 ...opts,
 headers
 });
+}catch(error){
+throw new Error("Cannot connect to the server. Please check your internet connection.");
+}
 
 let data;
 
-try {
+try{
 data = await response.json();
-} catch {
-throw new Error("Invalid server response");
+}catch{
+throw new Error("Server returned an invalid response.");
 }
 
-if (response.status === 401) {
+// Do not treat an incorrect login password as an expired session.
+if(response.status === 401 && path !== "/login"){
 token = "";
 sessionStorage.removeItem("arnold_admin_token");
 showLogin();
-throw new Error("Session expired. Please login again.");
+throw new Error("Your session has expired. Please login again.");
 }
 
-if (!response.ok) {
-throw new Error(data.error || "Server error");
+if(!response.ok){
+throw new Error(
+data.error ||
+data.message ||
+(response.status === 401
+? "Invalid username or password. Please try again."
+: "Server error (" + response.status + ")")
+);
 }
 
 return data;
 }
 
 // =====================================
-// LOGIN
+// PASSWORD SHOW / HIDE
 // =====================================
 
-function showLogin() {
-$("dashboard").classList.add("hidden");
-$("loginScreen").classList.remove("hidden");
-}
-
-function showDashboard() {
-$("loginScreen").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-}
-
-$("togglePassword").addEventListener("click", () => {
+$("togglePassword").addEventListener("click",function(){
 
 const field = $("loginPassword");
 
-if (field.type === "password") {
+if(field.type === "password"){
 field.type = "text";
-$("togglePassword").textContent = "HIDE";
-} else {
+this.textContent = "HIDE";
+}else{
 field.type = "password";
-$("togglePassword").textContent = "SHOW";
+this.textContent = "SHOW";
 }
 
 });
 
-$("loginForm").addEventListener("submit", async e => {
+// =====================================
+// LOGIN
+// =====================================
+
+$("loginForm").addEventListener("submit",async function(e){
 
 e.preventDefault();
+clearLoginError();
 
 const button = $("loginButton");
-const error = $("loginError");
+const username = $("loginUsername").value.trim();
+const password = $("loginPassword").value;
+
+if(!username || !password){
+showLoginError("Please enter your username and password.");
+return;
+}
 
 button.disabled = true;
 button.textContent = "VERIFYING...";
-error.style.display = "none";
 
-try {
+try{
 
-const response = await api("/login", {
-method: "POST",
-body: JSON.stringify({
-username: $("loginUsername").value.trim(),
-password: $("loginPassword").value
-})
+const result = await api("/login",{
+method:"POST",
+body:JSON.stringify({username,password})
 });
 
-if (!response.token) {
-throw new Error("Server did not provide a login token");
+if(!result.token){
+throw new Error("Login response did not contain an authentication token.");
 }
 
-token = response.token;
+token = result.token;
+sessionStorage.setItem("arnold_admin_token",token);
 
-sessionStorage.setItem("arnold_admin_token", token);
+// Verify that the protected members API works before opening dashboard.
+const memberData = await api("/members");
+
+if(!Array.isArray(memberData.members)){
+throw new Error("Server returned an unexpected members response.");
+}
+
+members = memberData.members;
+render();
 
 $("loginPassword").value = "";
-
 showDashboard();
 
-await load();
+}catch(error){
 
-} catch (err) {
+token = "";
+sessionStorage.removeItem("arnold_admin_token");
 
-error.textContent = err.message;
-error.style.display = "block";
+showLogin();
+showLoginError(error.message || "Invalid username or password. Please try again.");
 
-} finally {
+}finally{
 
 button.disabled = false;
 button.textContent = "LOGIN TO DASHBOARD →";
@@ -760,23 +711,23 @@ button.textContent = "LOGIN TO DASHBOARD →";
 // LOGOUT
 // =====================================
 
-$("logoutButton").addEventListener("click", async () => {
+$("logoutButton").addEventListener("click",async function(){
 
-try {
-await api("/logout", {method:"POST"});
-} catch (err) {
-console.error("Logout request failed:", err);
+try{
+await api("/logout",{method:"POST"});
+}catch(error){
+console.error("Logout request:",error);
 }
 
 token = "";
 sessionStorage.removeItem("arnold_admin_token");
-
 members = [];
 render();
-showLogin();
 
 $("loginUsername").value = "";
 $("loginPassword").value = "";
+clearLoginError();
+showLogin();
 
 });
 
@@ -785,111 +736,79 @@ $("loginPassword").value = "";
 // =====================================
 
 const todayISO = () => {
-
-let d = new Date();
-
-return new Date(
-d.getTime() - d.getTimezoneOffset() * 60000
-).toISOString().slice(0,10);
-
+const d = new Date();
+return new Date(d.getTime() - d.getTimezoneOffset()*60000)
+.toISOString().slice(0,10);
 };
 
 $("today").textContent = new Date().toLocaleDateString(undefined,{
-weekday:"short",
-day:"numeric",
-month:"short",
-year:"numeric"
+weekday:"short",day:"numeric",month:"short",year:"numeric"
 });
 
 $("start").value = todayISO();
 
-function toast(msg, error = false) {
-
-$("toast").textContent = msg;
-$("toast").className = "toast" + (error ? " error" : "");
-$("toast").style.display = "block";
-
-setTimeout(() => {
-$("toast").style.display = "none";
-},5000);
-
+function toast(message,error=false){
+const element = $("toast");
+element.textContent = message;
+element.className = "toast" + (error ? " error" : "");
+element.style.display = "block";
+setTimeout(()=>{element.style.display="none";},5000);
 }
 
 // =====================================
 // EXPIRY DATE
 // =====================================
 
-$("start").addEventListener("change", setExpiry);
-$("plan").addEventListener("change", setExpiry);
+$("start").addEventListener("change",setExpiry);
+$("plan").addEventListener("change",setExpiry);
 
-function setExpiry() {
+function setExpiry(){
 
-let months = {
-"Monthly":1,
-"3 Months":3,
-"6 Months":6,
-"Yearly":12
-};
+const months = {"Monthly":1,"3 Months":3,"6 Months":6,"Yearly":12};
 
-if (months[$("plan").value] && $("start").value) {
-
-let d = new Date($("start").value + "T12:00:00");
-
-d.setMonth(d.getMonth() + months[$("plan").value]);
-
+if(months[$("plan").value] && $("start").value){
+const d = new Date($("start").value + "T12:00:00");
+d.setMonth(d.getMonth()+months[$("plan").value]);
 $("expiry").value = d.toISOString().slice(0,10);
-
+}
 }
 
-}
-
-function daysTo(date) {
-
+function daysTo(date){
 return Math.ceil(
-(new Date(date + "T23:59:59") -
-new Date(todayISO() + "T00:00:00")) / 86400000
+(new Date(date+"T23:59:59") - new Date(todayISO()+"T00:00:00")) / 86400000
 );
-
 }
 
-function status(m) {
-
-let d = daysTo(m.expiry);
-
-return d < 0 ? "Expired" :
-d <= 3 ? "Expiring soon" : "Active";
-
+function status(m){
+const d = daysTo(m.expiry);
+return d < 0 ? "Expired" : d <= 3 ? "Expiring soon" : "Active";
 }
 
 // =====================================
 // RESET FORM
 // =====================================
 
-function resetForm() {
+function resetForm(){
 
 editing = null;
-
 $("memberForm").reset();
 $("start").value = todayISO();
 $("paid").value = 0;
 
 $("formTitle").textContent = "Add a member";
 $("saveBtn").textContent = "Save member";
-
 $("cancelEdit").classList.add("hidden");
-
 }
 
 // =====================================
 // SAVE / UPDATE MEMBER
 // =====================================
 
-$("memberForm").addEventListener("submit", async e => {
+$("memberForm").addEventListener("submit",async function(e){
 
 e.preventDefault();
 
-let m = {
-
+const m = {
 name:$("name").value.trim(),
 phone:$("phone").value.trim(),
 plan:$("plan").value,
@@ -899,48 +818,40 @@ expiry:$("expiry").value,
 paid:+$("paid").value || 0,
 payment:$("payment").value,
 whatsappOptIn:$("consent").checked
-
 };
 
-if (!m.name || !m.phone || !m.start || !m.expiry) {
+if(!m.name || !m.phone || !m.start || !m.expiry){
 return toast("Please complete all required fields.",true);
 }
 
-if (m.paid >= m.fee && m.fee > 0) {
+if(m.paid >= m.fee && m.fee > 0){
 m.payment = "Paid";
-} else if (m.paid > 0 && m.paid < m.fee) {
+}else if(m.paid > 0 && m.paid < m.fee){
 m.payment = "Partial";
-} else if (m.fee > 0 && m.paid === 0) {
+}else if(m.fee > 0 && m.paid === 0){
 m.payment = "Pending";
 }
 
-try {
+try{
 
-if (editing) {
-
-await api("/members/" + editing,{
+if(editing){
+await api("/members/"+encodeURIComponent(editing),{
 method:"PUT",
 body:JSON.stringify(m)
 });
-
-} else {
-
+}else{
 await api("/members",{
 method:"POST",
 body:JSON.stringify(m)
 });
-
 }
 
 resetForm();
 await load();
-
 toast("Member saved successfully.");
 
-} catch (err) {
-
-toast("Save failed: " + err.message,true);
-
+}catch(error){
+toast("Save failed: "+error.message,true);
 }
 
 });
@@ -949,27 +860,16 @@ toast("Save failed: " + err.message,true);
 // LOAD MEMBERS
 // =====================================
 
-async function load() {
+async function load(){
 
-try {
+const data = await api("/members");
 
-let d = await api("/members");
-
-if (!Array.isArray(d.members)) {
-throw new Error("Incorrect backend response");
+if(!Array.isArray(data.members)){
+throw new Error("Incorrect backend response.");
 }
 
-members = d.members;
-
+members = data.members;
 render();
-
-} catch (e) {
-
-if (token) {
-toast("Cannot load members: " + e.message,true);
-}
-
-}
 
 }
 
@@ -977,103 +877,221 @@ toast("Cannot load members: " + e.message,true);
 // EDIT MEMBER
 // =====================================
 
-function edit(id) {
+function edit(id){
 
-let m = members.find(x => String(x.id) === String(id));
-
-if (!m) return;
+const member = members.find(x=>String(x.id)===String(id));
+if(!member)return;
 
 editing = id;
 
-["name","phone","plan","fee","start","expiry","paid","payment"].forEach(k => {
-$(k).value = m[k] ?? "";
+["name","phone","plan","fee","start","expiry","paid","payment"].forEach(key=>{
+$(key).value = member[key] ?? "";
 });
 
-$("consent").checked = !!m.whatsappOptIn;
-
+$("consent").checked = !!member.whatsappOptIn;
 $("formTitle").textContent = "Edit member";
 $("saveBtn").textContent = "Update member";
-
 $("cancelEdit").classList.remove("hidden");
 
 window.scrollTo({top:0,behavior:"smooth"});
-
 }
 
 // =====================================
 // DELETE MEMBER
 // =====================================
 
-async function removeMember(id) {
+async function removeMember(id){
 
-if (!confirm("Delete this member record?")) return;
+if(!confirm("Delete this member record?"))return;
 
-try {
-
-await api("/members/" + id,{
-method:"DELETE"
-});
-
+try{
+await api("/members/"+encodeURIComponent(id),{method:"DELETE"});
 await load();
-
 toast("Member deleted.");
-
-} catch (e) {
-
-toast(e.message,true);
-
+}catch(error){
+toast("Delete failed: "+error.message,true);
 }
 
 }
 
 // =====================================
-// DISPLAY MEMBERS
+// HTML ESCAPE
 // =====================================
 
-function render() {
+function esc(value){
 
-let q = $("search").value.toLowerCase();
-let f = $("filter").value;
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
 
-let filtered = members.filter(m => {
+}
 
-let s = status(m);
+// =====================================
+// DISPLAY MEMBERS AND REPORTS
+// =====================================
 
-let match = (m.name + " " + m.phone).toLowerCase().includes(q);
+function render(){
+
+const q = $("search").value.toLowerCase();
+const filter = $("filter").value;
+
+const filtered = members.filter(m=>{
+
+const s = status(m);
+const match = (String(m.name||"")+" "+String(m.phone||"")).toLowerCase().includes(q);
 
 return match && (
-f === "all" ||
-(f === "active" && s === "Active") ||
-(f === "soon" && s === "Expiring soon") ||
-(f === "expired" && s === "Expired") ||
-(f === "pending" && m.payment !== "Paid")
+filter==="all" ||
+(filter==="active" && s==="Active") ||
+(filter==="soon" && s==="Expiring soon") ||
+(filter==="expired" && s==="Expired") ||
+(filter==="pending" && m.payment!=="Paid")
 );
 
 });
 
-$("rows").innerHTML = filtered.map(m => {
+$("rows").innerHTML = filtered.map(m=>{
 
-let s = status(m);
-
-let cls = s === "Expired" ? "expired" :
-s === "Expiring soon" ? "soon" : "active";
+const s = status(m);
+const cls = s==="Expired" ? "expired" : s==="Expiring soon" ? "soon" : "active";
 
 return `
 <tr>
-<td>
-<strong>${esc(m.name)}</strong>
-<div class="muted small">${esc(m.phone)}</div>
-</td>
+<td><strong>${esc(m.name)}</strong><div class="muted small">${esc(m.phone)}</div></td>
 <td>${esc(m.plan)}</td>
 <td>${esc(m.expiry)}</td>
-<td>
-PKR ${Number(m.fee||0).toLocaleString()}
-<div class="muted small">Paid: ${Number(m.paid||0).toLocaleString()}</div>
-</td>
-<td>
-<span class="pill ${cls}">${s}</span>
-<div class="small muted">${esc(m.payment)}</div>
-</td>
+<td>PKR ${Number(m.fee||0).toLocaleString()}
+<div class="muted small">Paid: ${Number(m.paid||0).toLocaleString()}</div></td>
+<td><span class="pill ${cls}">${s}</span>
+<div class="small muted">${esc(m.payment)}</div></td>
 <td>${m.whatsappOptIn ? "Opted in" : "Not opted in"}</td>
 <td>
-<button class="secon
+<button type="button" class="secondary" data-edit="${esc(m.id)}">Edit</button>
+<button type="button" class="danger" data-delete="${esc(m.id)}">Delete</button>
+</td>
+</tr>`;
+
+}).join("");
+
+$("empty").style.display = filtered.length ? "none" : "block";
+
+const active = members.filter(m=>status(m)==="Active").length;
+const soon = members.filter(m=>status(m)==="Expiring soon").length;
+const expired = members.filter(m=>status(m)==="Expired").length;
+const pending = members.filter(m=>m.payment!=="Paid").length;
+
+const expected = members.reduce((sum,m)=>sum+Number(m.fee||0),0);
+const collected = members.reduce((sum,m)=>sum+Number(m.paid||0),0);
+
+$("total").textContent = members.length;
+$("active").textContent = active;
+$("soon").textContent = soon;
+$("pending").textContent = pending;
+
+$("expiredCount").textContent = expired;
+$("reportSoon").textContent = soon;
+$("reportPending").textContent = pending;
+$("expected").textContent = "PKR "+expected.toLocaleString();
+$("collected").textContent = "PKR "+collected.toLocaleString();
+
+}
+
+// =====================================
+// TABLE BUTTONS
+// =====================================
+
+$("rows").addEventListener("click",function(e){
+
+const editButton = e.target.closest("[data-edit]");
+const deleteButton = e.target.closest("[data-delete]");
+
+if(editButton){
+edit(editButton.dataset.edit);
+}
+
+if(deleteButton){
+removeMember(deleteButton.dataset.delete);
+}
+
+});
+
+// =====================================
+// SEARCH AND FILTER
+// =====================================
+
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
+
+$("addMemberButton").addEventListener("click",()=>{
+$("name").focus();
+window.scrollTo({top:0,behavior:"smooth"});
+});
+
+$("cancelEdit").addEventListener("click",resetForm);
+
+// =====================================
+// CSV EXPORT
+// =====================================
+
+function downloadCSV(){
+
+const headers = [
+"Name","Phone","Plan","Fee","Paid","Payment",
+"Start Date","Expiry Date","Status","WhatsApp Consent"
+];
+
+const rows = members.map(m=>[
+m.name,m.phone,m.plan,m.fee,m.paid,m.payment,
+m.start,m.expiry,status(m),m.whatsappOptIn ? "Yes" : "No"
+]);
+
+const csv = [headers,...rows].map(row=>
+row.map(value=>'"'+String(value ?? "").replace(/"/g,'""')+'"').join(",")
+).join("\r\n");
+
+const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+
+a.href = url;
+a.download = "arnold-fitness-members.csv";
+a.click();
+
+URL.revokeObjectURL(url);
+}
+
+$("csvButton").addEventListener("click",downloadCSV);
+$("printButton").addEventListener("click",()=>window.print());
+
+// =====================================
+// INITIAL PAGE CHECK
+// =====================================
+
+async function initialize(){
+
+showLogin();
+render();
+
+if(!token)return;
+
+try{
+await load();
+showDashboard();
+}catch(error){
+token = "";
+sessionStorage.removeItem("arnold_admin_token");
+showLogin();
+showLoginError("Please login again. "+error.message);
+}
+
+}
+
+initialize();
+
+</script>
+</body>
+</html>
