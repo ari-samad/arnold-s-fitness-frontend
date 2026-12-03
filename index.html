@@ -418,7 +418,8 @@ LOGIN TO DASHBOARD →
 
 <div>
 <label for="phone">WhatsApp number *</label>
-<div style="display:flex; gap:8px; align-items:center;"><span style="padding:12px; border:1px solid #555; border-radius:8px;">92</span><input id="phone" required placeholder="3001234567" maxlength="10" style="flex:1;"></div>
+<input id="phone" required placeholder="923001234567">
+</div>
 
 <div>
 <label for="plan">Membership plan</label>
@@ -537,7 +538,8 @@ Automatic reminders require Meta API setup and a running hosted server. Data is 
 // BACKEND CONNECTION
 // =====================================
 
-const API_BASE = "https://arnold-fitness-club-backend-production.up.railway.app/api";
+const API_BASE = "https://arnold-fitness-backend-production.up.railway.app/api";
+
 const $ = id => document.getElementById(id);
 
 let members = [];
@@ -808,7 +810,7 @@ e.preventDefault();
 
 const m = {
 name:$("name").value.trim(),
-phone:"92"+$("phone").value.trim().replace(/\D/g,"").replace(/^0+/,""),
+phone:$("phone").value.trim(),
 plan:$("plan").value,
 fee:+$("fee").value || 0,
 start:$("start").value,
@@ -818,7 +820,7 @@ payment:$("payment").value,
 whatsappOptIn:$("consent").checked
 };
 
-f(!m.name || !$("phone").value.trim() || !m.start || !m.expiry){
+if(!m.name || !m.phone || !m.start || !m.expiry){
 return toast("Please complete all required fields.",true);
 }
 
@@ -885,7 +887,7 @@ editing = id;
 ["name","phone","plan","fee","start","expiry","paid","payment"].forEach(key=>{
 $(key).value = member[key] ?? "";
 });
-$("phone").value = String(member.phone || "").replace(/^92/, "");
+
 $("consent").checked = !!member.whatsappOptIn;
 $("formTitle").textContent = "Edit member";
 $("saveBtn").textContent = "Update member";
