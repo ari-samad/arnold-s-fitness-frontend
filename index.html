@@ -222,6 +222,10 @@ outline:none;
 }
 
 input:focus,select:focus{border-color:var(--accent)}
+.phonewrap{display:flex;align-items:stretch}
+.phoneprefix{display:flex;align-items:center;padding:0 12px;background:rgba(255,255,255,.08);border:1px solid var(--line,rgba(255,255,255,.15));border-right:0;border-radius:12px 0 0 12px;font-weight:700;color:var(--accent);user-select:none}
+.phonewrap input{border-radius:0 12px 12px 0;min-width:0;flex:1}
+
 
 label{
 display:block;
@@ -418,7 +422,7 @@ LOGIN TO DASHBOARD →
 
 <div>
 <label for="phone">WhatsApp number *</label>
-<input id="phone" required placeholder="923001234567">
+<div class="phonewrap"><span class="phoneprefix">92</span><input id="phone" required inputmode="numeric" maxlength="10" placeholder="3001234567"></div>
 </div>
 
 <div>
@@ -538,7 +542,7 @@ Automatic reminders require Meta API setup and a running hosted server. Data is 
 // BACKEND CONNECTION
 // =====================================
 
-const API_BASE = "https://arnold-fitness-club-backend-production.up.railway.app/api";
+const API_BASE = "https://arnold-fitness-backend-production.up.railway.app/api";
 
 const $ = id => document.getElementById(id);
 
@@ -810,7 +814,7 @@ e.preventDefault();
 
 const m = {
 name:$("name").value.trim(),
-phone:$("phone").value.trim(),
+phone:"92"+$("phone").value.replace(/\D/g,"").replace(/^0+/,"").replace(/^92(?=3\d{9}$)/,""),
 plan:$("plan").value,
 fee:+$("fee").value || 0,
 start:$("start").value,
@@ -820,8 +824,12 @@ payment:$("payment").value,
 whatsappOptIn:$("consent").checked
 };
 
-if(!m.name || !m.phone || !m.start || !m.expiry){
+if(!m.name || !m.start || !m.expiry){
 return toast("Please complete all required fields.",true);
+}
+
+if(!/^923\d{9}$/.test(m.phone)){
+return toast("Enter 10 digits starting with 3, e.g. 3001234567.",true);
 }
 
 if(m.paid >= m.fee && m.fee > 0){
@@ -888,6 +896,7 @@ editing = id;
 $(key).value = member[key] ?? "";
 });
 
+$("phone").value = String(member.phone || "").replace(/\D/g,"").replace(/^92/,"").replace(/^0+/,"");
 $("consent").checked = !!member.whatsappOptIn;
 $("formTitle").textContent = "Edit member";
 $("saveBtn").textContent = "Update member";
